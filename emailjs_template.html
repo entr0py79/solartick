@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Booking Confirmation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .header {
+            background-color: white;
+            color: black;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .logo-img {
+            max-width: 150px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .content {
+            padding: 20px;
+            background-color: white;
+        }
+
+        .field {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+            display: inline-block;
+            width: 140px;
+        }
+
+        .value {
+            color: #000;
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+        }
+
+        .status-badge {
+            background-color: #2ecc71;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 14px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://solartick.com.au/solartick.png" alt="Solartick Logo" class="logo-img">
+            <h2>New Booking Request</h2>
+        </div>
+        <div class="content">
+            <p>Hi,</p>
+            <p>Thank you for your booking and accepting the Terms and Conditions. Your booking has been confirmed and we
+                will see you soon!</p>
+
+            <div style="text-align: center; margin: 20px 0;">
+                <span class="status-badge">✓ Terms & Conditions Accepted</span>
+            </div>
+
+            <h3>User Details</h3>
+
+            <div class="field">
+                <span class="label">Name:</span>
+                <span class="value">{{first_name}} {{last_name}}</span>
+            </div>
+
+            <div class="field">
+                <span class="label">Email:</span>
+                <span class="value">{{to_email}}</span>
+            </div>
+
+            <div class="field">
+                <span class="label">Date:</span>
+                <span class="value">{{date}}</span>
+            </div>
+
+            <div class="field">
+                <span class="label">Time:</span>
+                <span class="value">{{time}}</span>
+            </div>
+
+            <div class="field">
+                <span class="label">IP Address:</span>
+                <span class="value">{{ip_address}}</span>
+            </div>
+
+            <p><em>This is an automated message from the Solartick website.</em></p>
+        </div>
+        <div class="footer">
+            &copy; 2024 Solartick. All rights reserved.
+        </div>
+    </div>
+</body>
+
+</html>

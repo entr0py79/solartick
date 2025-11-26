@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - SOLARTICK - Solar Safety Inspections</title>
+    <link rel="stylesheet" href="styles.css?v=7">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Calendly link widget begin -->
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <!-- Calendly link widget end -->
+    <style>
+        .booking-hero {
+            background: linear-gradient(135deg, #1d75bd 0%, #2a8ce6 100%);
+            padding: 140px 0 60px;
+            color: white;
+            text-align: center;
+        }
+
+        .booking-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .booking-hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .booking-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .booking-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .booking-intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .booking-intro h2 {
+            font-size: 2.5rem;
+            color: #1d75bd;
+            margin-bottom: 1rem;
+        }
+
+        .booking-intro p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .calendly-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .calendly-inline-widget {
+            min-height: 700px;
+            height: 100%;
+            width: 100%;
+        }
+
+        .booking-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .booking-feature {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .booking-feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .booking-feature i {
+            font-size: 2.5rem;
+            color: #f65e12;
+            margin-bottom: 1rem;
+        }
+
+        .booking-feature h3 {
+            color: #1d75bd;
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-feature p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .booking-info {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 3rem;
+            border-radius: 15px;
+            margin-top: 3rem;
+        }
+
+        .booking-info h3 {
+            color: #1d75bd;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .booking-info ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .booking-info li {
+            padding: 0.75rem 0;
+            color: #666;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .booking-info li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #1d75bd;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .booking-hero h1 {
+                font-size: 2rem;
+            }
+
+            .booking-hero p {
+                font-size: 1rem;
+            }
+
+            .booking-intro h2 {
+                font-size: 2rem;
+            }
+
+            .calendly-container {
+                padding: 1rem;
+            }
+
+            .calendly-inline-widget {
+                min-height: 600px;
+            }
+
+            .booking-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+                    <img src="solartick.png" alt="Logo" class="logo-img">
+                    <span></span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#services" class="nav-link">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#testimonials" class="nav-link">Testimonials</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a href="booking.html" class="nav-link quote-btn">Book Appointment</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Hero Section -->
+    <section class="booking-hero">
+        <div class="container">
+            <h1>Book Your Appointment</h1>
+            <p>Schedule a convenient time for your solar safety inspection or consultation. Choose a time that works
+                best for you, and we'll confirm your appointment.</p>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking-section">
+        <div class="booking-container">
+            <div class="booking-intro">
+                <h2>Schedule Your Inspection</h2>
+                <p>Select an available time slot below to book your appointment. Our team will visit your property at
+                    the scheduled time to conduct a comprehensive solar safety inspection.</p>
+            </div>
+
+            <div class="calendly-container">
+                <!-- T&C Modal Overlay -->
+                <div id="tc-modal" class="tc-modal-overlay">
+                    <div class="tc-modal-content">
+                        <div class="tc-modal-header">
+                            <h3>Terms and Conditions</h3>
+                        </div>
+                        <div class="tc-modal-body">
+                            <p><strong>Solartick – Terms & Conditions of Service</strong></p>
+                            <p>These Terms & Conditions ("T&Cs") apply to all electrical services provided by Solartick
+                                (ABN 47 329 362 873), operated by Alan Freke, a licensed electrician ("the Contractor"),
+                                to any residential or commercial client ("the Client").</p>
+                            <p>By booking a service—via website, email, phone, or signed quotation—the Client agrees to
+                                these T&Cs.</p>
+
+                            <h4>1. Scope of Services</h4>
+                            <p>Solartick provides professional electrical services including (but not limited to):</p>
+                            <ul>
+                                <li>Switchboard wiring, RCBO upgrades, and compliance rectification</li>
+                                <li>Installation and integration of home batteries with existing solar PV systems</li>
+                                <li>Installation of backup interfaces, gateways, and alternative supply circuits</li>
+                                <li>EV charger installation</li>
+                                <li>Labelling, testing, commissioning, and system handover</li>
+                            </ul>
+                            <p>All services will be performed in accordance with:</p>
+                            <ul>
+                                <li>AS/NZS 3000 Wiring Rules</li>
+                                <li>AS/NZS 4777.2, AS/NZS 5033:2021, AS/NZS 5139</li>
+                                <li>Manufacturer installation requirements</li>
+                                <li>Relevant network provider and local authority standards</li>
+                            </ul>
+
+                            <h4>2. Engagement</h4>
+                            <ul>
+                                <li>Each booking, work order, or approved quote constitutes a separate engagement under
+                                    these T&Cs.</li>
+                                <li>Solartick reserves the right to accept, reject, or reschedule work at its
+                                    discretion.</li>
+                            </ul>
+
+                            <h4>3. Fees & Payment</h4>
+                            <p><strong>Standard Rates</strong></p>
+                            <ul>
+                                <li>Hourly rate: $125 per hour (time on site)</li>
+                                <li>Day rate: $1,000 per standard 8-hour day</li>
+                                <li>Travel: $0.92 per kilometre (covers vehicle, fuel, tolls)</li>
+                            </ul>
+                            <p><strong>Payment Terms</strong></p>
+                            <ul>
+                                <li>Invoices are payable within 7 days of issue or completion of works.</li>
+                                <li>Late payments: A penalty of 2% per day of the invoice total applies after 5 days
+                                    past due.</li>
+                                <li>The Contractor may suspend further work, withhold deliverables, and withhold the
+                                    Certificate of Compliance for Electrical Work (CCEW) until payment is received in
+                                    full.</li>
+                                <li>For commercial clients, additional credit terms may be offered at Solartick's
+                                    discretion.</li>
+                            </ul>
+
+                            <h4>4. Cancellations & Rescheduling</h4>
+                            <ul>
+                                <li>Cancellations made within 24 hours of a confirmed booking incur a $45 service fee.
+                                </li>
+                                <li>Solartick may waive this fee in cases of emergency or extenuating circumstances.
+                                </li>
+                                <li>If the Contractor must reschedule due to weather, access issues, or safety concerns,
+                                    no penalty will apply.</li>
+                            </ul>
+
+                            <h4>5. Workmanship, Standards & Testing</h4>
+                            <p>Solartick will:</p>
+                            <ul>
+                                <li>Perform all required testing including load verification ("kettle test") and
+                                    blackout/backup testing</li>
+                                <li>Provide commissioning documentation and photo evidence via the appropriate platforms
+                                </li>
+                                <li>Bring installed systems online and provide handover if part of the agreed scope</li>
+                            </ul>
+
+                            <h4>6. Insurance & Liability</h4>
+                            <ul>
+                                <li>Solartick carries $5 million public liability insurance.</li>
+                                <li>Defects arising solely from the Contractor's workmanship will be rectified at no
+                                    cost if reported within 1 month of completion.</li>
+                            </ul>
+                            <p>Solartick is not liable for:</p>
+                            <ul>
+                                <li>Consequential or financial loss</li>
+                                <li>Faults arising from third-party equipment</li>
+                                <li>Issues caused by pre-existing site conditions</li>
+                                <li>Internet/Wi-Fi reconnection issues occurring after the day of installation</li>
+                            </ul>
+                            <p>All manufacturer warranties remain the responsibility of the manufacturer.</p>
+
+                            <h4>7. Client Obligations</h4>
+                            <p>The Client must:</p>
+                            <ul>
+                                <li>Provide safe and reasonable access to the property</li>
+                                <li>Ensure the site is ready for works</li>
+                                <li>Follow all reasonable directions that ensure safety and efficiency</li>
+                            </ul>
+                            <p><strong>Solar & Battery Installation Readiness</strong></p>
+                            <p>Where relevant, the Client must ensure:</p>
+                            <ul>
+                                <li>Suitable Service Protective Device (SPD) is installed</li>
+                                <li>Main switch is appropriately rated (e.g., 63A breaker, not an isolator)</li>
+                                <li>Service/consumer mains are adequate (minimum 16mm)</li>
+                                <li>Switchboard has adequate space for required protection devices</li>
+                                <li>Wi-Fi connectivity is available for equipment setup</li>
+                            </ul>
+                            <p>If these conditions are not met, additional works, materials, enclosures, or Level 2
+                                services may be required at the Client's cost.</p>
+
+                            <h4>8. Changes to Scope</h4>
+                            <ul>
+                                <li>Any conditions discovered on site that differ from the provided information may
+                                    require variation charges.</li>
+                                <li>Variations will be discussed with the Client before proceeding where practicable.
+                                </li>
+                            </ul>
+
+                            <h4>9. Confidentiality</h4>
+                            <p>Both parties agree to maintain confidentiality over any technical, commercial, or
+                                customer information obtained during the engagement.</p>
+
+                            <h4>10. Termination</h4>
+                            <p>Either party may terminate this Agreement if the other:</p>
+                            <ul>
+                                <li>Breaches a material term and fails to remedy it within 7 days, or</li>
+                                <li>Becomes insolvent or unable to pay invoices</li>
+                            </ul>
+                            <p>Termination does not remove the Client's obligation to pay for work already performed.
+                            </p>
+
+                            <h4>11. Dispute Resolution</h4>
+                            <ul>
+                                <li>If a dispute arises, both parties will attempt good-faith negotiation.</li>
+                                <li>If unresolved, the matter will be referred to Mediation NSW prior to initiating
+                                    legal action.</li>
+                            </ul>
+                            <p>These T&Cs are governed by the laws of New South Wales, Australia.</p>
+
+                            <h4>12. Entire Agreement</h4>
+                            <p>These T&Cs form the entire agreement between Solartick and the Client and supersede all
+                                previous arrangements unless otherwise agreed in writing.</p>
+
+                            <h4>Acceptance of Terms</h4>
+                            <p>By booking Solartick for electrical services, the Client confirms they have read,
+                                understood, and accept these Terms & Conditions.</p>
+
+                            <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid #e9ecef;">
+
+                            <div class="tc-form-section">
+                                <h4>Your Details</h4>
+                                <div class="form-group">
+                                    <input type="text" id="tc-firstname" placeholder="First Name" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" id="tc-lastname" placeholder="Last Name" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" id="tc-email" placeholder="Email Address" required>
+                                </div>
+                                <div id="tc-error-msg"
+                                    style="color: #e74c3c; font-size: 0.9rem; margin-top: 0.5rem; display: none;">Please
+                                    fill in all fields correctly.</div>
+                            </div>
+                        </div>
+                        <div class="tc-modal-footer">
+                            <button id="tc-cancel-btn" class="btn btn-secondary">Cancel</button>
+                            <button id="tc-accept-btn" class="btn btn-primary">I Agree</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendly inline widget begin -->
+                <!-- 
+                    IMPORTANT: Replace 'your-username' and 'your-event-type' with your actual Calendly details
+                    Example: https://calendly.com/solartick/inspection
+                    
+                    To get your Calendly URL:
+                    1. Log in to your Calendly account
+                    2. Go to your event type settings
+                    3. Copy the event URL
+                    4. Replace the URL below
+                -->
+                <div id="calendly-widget" class="calendly-inline-widget"
+                    data-url="https://calendly.com/info-solartick/30min?hide_landing_page_details=1&hide_gdpr_banner=1"
+                    style="min-width:320px;height:700px;"></div>
+                <!-- Calendly inline widget end -->
+
+                <!-- Alternative: Popup Widget (uncomment to use instead of inline widget) -->
+                <!-- 
+                <div style="text-align: center; margin: 2rem 0;">
+                    <a href="" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/your-username/your-event-type'});return false;" 
+                       class="btn btn-primary" style="font-size: 1.2rem; padding: 1.2rem 2.5rem;">
+                        <i class="fas fa-calendar-alt" style="margin-right: 0.5rem;"></i>
+                        Schedule Your Appointment
+                    </a>
+                </div>
+                -->
+            </div>
+
+            <div class="booking-features">
+                <div class="booking-feature">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Easy Scheduling</h3>
+                    <p>Choose from available time slots that fit your schedule</p>
+                </div>
+                <div class="booking-feature">
+                    <i class="fas fa-clock"></i>
+                    <h3>Flexible Times</h3>
+                    <p>Book appointments during business hours or weekends</p>
+                </div>
+                <div class="booking-feature">
+                    <i class="fas fa-bell"></i>
+                    <h3>Reminders</h3>
+                    <p>Receive email and SMS reminders before your appointment</p>
+                </div>
+                <div class="booking-feature">
+                    <i class="fas fa-edit"></i>
+                    <h3>Easy Rescheduling</h3>
+                    <p>Change or cancel your appointment anytime online</p>
+                </div>
+            </div>
+
+            <div class="booking-info">
+                <h3>What to Expect</h3>
+                <ul>
+                    <li>Comprehensive inspection of your solar panel installation</li>
+                    <li>Detailed assessment of wiring and electrical systems</li>
+                    <li>Safety compliance check against Australian standards</li>
+                    <li>Written report with findings and recommendations</li>
+                    <li>Professional consultation on any issues found</li>
+                    <li>Quote for any required repairs or upgrades</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="solartick.png" alt="SOLARTICK Logo" class="logo-img">
+                        <span>SOLARTICK</span>
+                    </div>
+                    <p>Professional solar safety inspections and electrical compliance services across Sydney.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="index.html#services">Solar Safety Inspections</a></li>
+                        <li><a href="index.html#services">Electrical Compliance</a></li>
+                        <li><a href="index.html#services">System Upgrades</a></li>
+                        <li><a href="index.html#services">Emergency Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#testimonials">Testimonials</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                        <li><a href="booking.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> <span class="phone-obfuscated" data-phone="MDQxNzI1NjU1MQ=="
+                            data-encoded="true">Click to reveal</span></p>
+                    <p><i class="fas fa-envelope"></i> <span class="email-obfuscated"
+                            data-email="aW5mby5zb2xhcnRpY2tAZ21haWwuY29t" data-encoded="true">Click to reveal</span></p>
+                    <p><i class="fas fa-map-marker-alt"></i> Beacon Hill 2100 NSW</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SOLARTICK. All rights reserved. | Electrical Contractor License: 252840C | SAA License:
+                    S5777688 | ABN: 47 329 362 873</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js?v=2"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        // Initialize EmailJS
+        (function () {
+            // REPLACE WITH YOUR PUBLIC KEY
+            emailjs.init("h-tM2pkcn2L-TRgDa");
+        })();
+
+        // Terms and Conditions Modal Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Modal script loaded');
+            const tcModal = document.getElementById('tc-modal');
+            const acceptBtn = document.getElementById('tc-accept-btn');
+            const cancelBtn = document.getElementById('tc-cancel-btn');
+
+            // Form fields
+            const firstNameInput = document.getElementById('tc-firstname');
+            const lastNameInput = document.getElementById('tc-lastname');
+            const emailInput = document.getElementById('tc-email');
+            const errorMsg = document.getElementById('tc-error-msg');
+
+            // Store IP address
+            let userIP = 'Unknown';
+
+            // Fetch IP Address
+            fetch('https://api.ipify.org?format=json')
+                .then(response => response.json())
+                .then(data => {
+                    userIP = data.ip;
+                    console.log('User IP fetched:', userIP);
+                })
+                .catch(error => {
+                    console.error('Error fetching IP:', error);
+                });
+
+            // Only run if elements exist (i.e., on booking page)
+            if (tcModal && acceptBtn && cancelBtn) {
+                console.log('Modal elements found');
+                // Ensure modal is visible initially
+                tcModal.style.display = 'flex';
+
+                // Handle Accept
+                acceptBtn.addEventListener('click', (e) => {
+                    console.log('Accept clicked');
+                    e.preventDefault(); // Prevent any default button behavior
+
+                    // Validate inputs
+                    const firstName = firstNameInput ? firstNameInput.value.trim() : '';
+                    const lastName = lastNameInput ? lastNameInput.value.trim() : '';
+                    const email = emailInput ? emailInput.value.trim() : '';
+
+                    if (!firstName || !lastName || !email) {
+                        if (errorMsg) {
+                            errorMsg.textContent = 'Please fill in all fields.';
+                            errorMsg.style.display = 'block';
+                        }
+                        return;
+                    }
+
+                    // Simple email validation
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        if (errorMsg) {
+                            errorMsg.textContent = 'Please enter a valid email address.';
+                            errorMsg.style.display = 'block';
+                        }
+                        return;
+                    }
+
+                    // Hide error if valid
+                    if (errorMsg) errorMsg.style.display = 'none';
+
+                    // Prepare email parameters
+                    const templateParams = {
+                        email: email, // Matches {{email}}
+                        to_email: email, // Matches {{to_email}}
+                        cc_email: 'info.solartick@gmail.com', // Admin email
+                        first_name: firstName,
+                        last_name: lastName,
+                        date: new Date().toLocaleDateString(),
+                        time: new Date().toLocaleTimeString(),
+                        ip_address: userIP,
+                        company_name: 'Solartick',
+                        name: firstName // Matches {{name}} in subject
+                    };
+
+                    // Send Email
+                    // REPLACE WITH YOUR SERVICE ID AND TEMPLATE ID
+                    const serviceID = "service_t38qabk";
+                    const templateID = "template_3u3yuzd";
+
+                    // Show loading state (optional, but good UX)
+                    acceptBtn.textContent = 'Processing...';
+                    acceptBtn.disabled = true;
+
+                    emailjs.send(serviceID, templateID, templateParams)
+                        .then(() => {
+                            console.log('Email sent successfully!');
+                            closeModal();
+                        })
+                        .catch((error) => {
+                            console.error('Failed to send email:', error);
+                            // Fallback: Close modal anyway so user isn't stuck, but log error
+                            // Or show error message to user. For now, let's close and log.
+                            // Ideally, we might want to alert the user, but to keep flow smooth:
+                            alert('Note: There was an issue sending the confirmation email, but you can proceed with booking.');
+                            closeModal();
+                        })
+                        .finally(() => {
+                            acceptBtn.textContent = 'I Agree';
+                            acceptBtn.disabled = false;
+                        });
+
+                    function closeModal() {
+                        // Fade out modal
+                        tcModal.style.opacity = '0';
+                        tcModal.style.transition = 'opacity 0.3s ease';
+
+                        setTimeout(() => {
+                            tcModal.style.display = 'none';
+                        }, 300);
+
+                        console.log('User accepted T&C:', { firstName, lastName, email, userIP });
+                    }
+                });
+
+                // Handle Cancel
+                cancelBtn.addEventListener('click', (e) => {
+                    console.log('Cancel clicked');
+                    e.preventDefault(); // Prevent any default button behavior
+                    // Redirect to home page
+                    window.location.href = 'index.html';
+                });
+            } else {
+                console.error('Modal elements not found');
+            }
+        });
+    </script>
+</body>
+
+</html>
